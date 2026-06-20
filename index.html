@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro100% — Модуль 3: Найти целое G</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2563EB;--blue-l:#DBEAFE;--blue-d:#1E40AF;
+  --green:#16A34A;--green-l:#DCFCE7;
+  --amber:#D97706;--amber-l:#FEF3C7;--amber-d:#92400E;
+  --red:#DC2626;--red-l:#FEE2E2;--red-d:#991B1B;
+  --purple:#7C3AED;--purple-l:#EDE9FE;
+  --teal:#0D9488;--teal-l:#CCFBF1;
+  --gray:#F1F5F9;--dark:#1E293B;--mid:#64748B;--white:#FFFFFF;
+  --radius:14px;--radius-sm:8px;--shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',sans-serif;background:#F0F4FF;color:var(--dark);min-height:100vh;}
+h1,h2,.badge,.task-title,.day-title{font-family:'Nunito',sans-serif;}
+
+.header{background:var(--teal);color:white;padding:20px 24px 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(13,148,136,0.3);}
+.header-top{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;}
+.logo{font-size:28px;font-weight:900;letter-spacing:-1px;}
+.logo span{color:#99F6E4;}
+.module-badge{background:rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600;}
+.progress-bar{max-width:680px;margin:12px auto 0;height:6px;background:rgba(255,255,255,0.25);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:white;border-radius:3px;transition:width 0.5s ease;}
+.progress-text{max-width:680px;margin:6px auto 0;display:flex;justify-content:space-between;font-size:12px;opacity:0.8;}
+
+.main{max-width:680px;margin:0 auto;padding:20px 16px 60px;}
+
+.day-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+.day-tab{background:white;border:2px solid transparent;border-radius:var(--radius-sm);padding:10px 6px;text-align:center;cursor:pointer;transition:all 0.2s;font-family:'Nunito',sans-serif;font-weight:700;}
+.day-tab .tab-num{font-size:18px;display:block;}
+.day-tab .tab-label{font-size:11px;color:var(--mid);display:block;margin-top:2px;}
+.day-tab.active{border-color:var(--teal);background:var(--teal-l);}
+.day-tab.done .tab-num::after{content:" ✓";color:var(--green);font-size:14px;}
+.day-tab:hover:not(.active){border-color:#CBD5E1;}
+
+.day-content{display:none;}
+.day-content.active{display:block;}
+
+.day-banner{border-radius:var(--radius);padding:20px 22px;margin-bottom:20px;color:white;}
+.day-banner.d1{background:linear-gradient(135deg,#0D9488,#0F766E);}
+.day-banner.d2{background:linear-gradient(135deg,#2563EB,#1D4ED8);}
+.day-banner.d3{background:linear-gradient(135deg,#7C3AED,#6D28D9);}
+.day-banner.d4{background:linear-gradient(135deg,#DC2626,#B91C1C);}
+.day-title{font-size:20px;font-weight:800;margin-bottom:4px;}
+.day-sub{font-size:13px;opacity:0.85;}
+
+.card{background:white;border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card-info{border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 16px;margin-bottom:16px;}
+.card-info.blue{background:var(--blue-l);border-left:4px solid var(--blue);}
+.card-info.green{background:var(--green-l);border-left:4px solid var(--green);}
+.card-info.amber{background:var(--amber-l);border-left:4px solid var(--amber);}
+.card-info.purple{background:var(--purple-l);border-left:4px solid var(--purple);}
+.card-info.red{background:var(--red-l);border-left:4px solid var(--red);}
+.card-info.teal{background:var(--teal-l);border-left:4px solid var(--teal);}
+.info-title{font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;}
+.info-body{font-size:14px;line-height:1.7;}
+
+.task-num{font-size:12px;color:var(--purple);font-weight:700;font-family:'Nunito',sans-serif;}
+.task-title{font-size:16px;font-weight:700;margin-bottom:12px;}
+
+.dialog{display:flex;gap:10px;margin:10px 0;}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;font-weight:800;font-family:'Nunito',sans-serif;}
+.avatar.tim{background:var(--blue-l);color:var(--blue);}
+.avatar.sofia{background:var(--red-l);color:var(--red);}
+.bubble{background:var(--gray);border-radius:0 var(--radius-sm) var(--radius-sm) var(--radius-sm);padding:10px 14px;font-size:13px;line-height:1.6;flex:1;font-style:italic;}
+.bubble.tim{background:var(--blue-l);border-radius:var(--radius-sm) 0 var(--radius-sm) var(--radius-sm);}
+.bubble.sofia{background:var(--red-l);}
+
+.code-block{background:#ECFDF5;color:#065F46;border-radius:var(--radius-sm);padding:14px 16px;font-family:'Courier New',monospace;font-size:14px;line-height:2;margin:10px 0;white-space:pre-line;}
+
+.data-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;}
+.data-table th{background:var(--teal);color:white;padding:8px 10px;text-align:left;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;}
+.data-table th:first-child{border-radius:8px 0 0 0;}
+.data-table th:last-child{border-radius:0 8px 0 0;}
+.data-table td{padding:8px 10px;border-bottom:1px solid #F1F5F9;}
+.data-table tr:nth-child(even) td{background:var(--gray);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table.blue th{background:var(--blue);}
+.data-table.green th{background:var(--green);}
+.data-table.purple th{background:var(--purple);}
+.data-table.red th{background:var(--red);}
+.data-table.amber th{background:var(--amber);}
+
+/* Infographic */
+.infographic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+.icon-card{border-radius:var(--radius);padding:14px 12px;text-align:center;}
+.icon-card.blue{background:var(--blue-l);border:2px solid var(--blue);}
+.icon-card.amber{background:var(--amber-l);border:2px solid var(--amber);}
+.icon-card.red{background:var(--red-l);border:2px solid var(--red);}
+.icon-card.teal{background:var(--teal-l);border:2px solid var(--teal);}
+.icon-circle{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:'Nunito',sans-serif;}
+.icon-label{font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;margin-bottom:2px;}
+.icon-sub{font-size:11px;color:var(--mid);}
+
+.country-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.country-table th{padding:8px 10px;text-align:center;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;}
+.country-table td{padding:8px 10px;text-align:center;border-bottom:1px solid #F1F5F9;}
+.country-table tr:last-child td{border-bottom:none;}
+.country-table tr:nth-child(even) td{background:var(--gray);}
+.th-teal{background:var(--teal-l);color:var(--teal);}
+.th-blue{background:var(--blue-l);color:var(--blue-d);}
+.th-amber{background:var(--amber-l);color:var(--amber-d);}
+.th-red{background:var(--red-l);color:var(--red-d);}
+.th-gray{background:var(--gray);}
+
+.step-box{background:var(--gray);border-radius:var(--radius-sm);padding:12px 16px;margin:8px 0;display:flex;gap:12px;align-items:flex-start;}
+.step-num{background:var(--teal);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;flex-shrink:0;}
+
+.fill-input{width:64px;padding:6px;border:2px solid #CBD5E1;border-radius:6px;font-size:15px;text-align:center;font-family:'Nunito',sans-serif;font-weight:700;-moz-appearance:textfield;}
+.fill-input::-webkit-inner-spin-button,.fill-input::-webkit-outer-spin-button{-webkit-appearance:none;}
+.fill-input:focus{outline:none;border-color:var(--teal);}
+.fill-input.yellow{background:#FFFADC;border-color:#c8b840;color:#5a4200;}
+.fill-input.yellow:focus{border-color:#BA7517;box-shadow:0 0 0 3px rgba(186,117,23,0.15);}
+.fill-input.wide{width:90px;}
+.fill-input.correct{border-color:var(--green)!important;background:var(--green-l)!important;color:#14532D!important;}
+.fill-input.wrong{border-color:var(--red)!important;background:var(--red-l)!important;color:var(--red-d)!important;}
+
+.btn-check{background:var(--teal);color:white;border:none;border-radius:var(--radius-sm);padding:10px 20px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.btn-check:hover{opacity:0.9;}
+.btn-check.blue{background:var(--blue);}
+.btn-check.purple{background:var(--purple);}
+.btn-check.red{background:var(--red);}
+.btn-clear{background:transparent;color:var(--mid);border:1.5px solid #CBD5E1;border-radius:var(--radius-sm);padding:10px 16px;font-family:'Nunito',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.btn-clear:hover{border-color:var(--teal);color:var(--teal);}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+
+.pct-btn{background:white;border:2px solid #CBD5E1;border-radius:20px;padding:6px 16px;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.15s;}
+.pct-btn:hover:not(.selected){border-color:var(--teal);color:var(--teal);}
+.pct-btn.selected{background:var(--teal)!important;border-color:var(--teal)!important;color:white!important;}
+
+.answer-box{border-radius:var(--radius-sm);padding:12px 16px;margin-top:12px;font-size:14px;display:none;}
+.answer-box.visible{display:block;}
+
+.task-item{background:var(--gray);border-radius:8px;padding:10px 14px;margin-bottom:8px;}
+.task-item .sub-title{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--dark);}
+.task-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;font-size:15px;}
+
+/* Butterfly diagram */
+.butterfly{display:flex;justify-content:center;align-items:center;margin:16px 0;}
+.butterfly svg{max-width:320px;width:100%;}
+
+/* Quick table */
+.quick-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;}
+.quick-table th{background:var(--teal);color:white;padding:8px 12px;text-align:center;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;}
+.quick-table th:first-child{border-radius:8px 0 0 0;}
+.quick-table th:last-child{border-radius:0 8px 0 0;}
+.quick-table td{padding:8px 12px;border-bottom:1px solid #F1F5F9;text-align:center;}
+.quick-table tr:nth-child(even) td{background:var(--gray);}
+.quick-table tr:last-child td{border-bottom:none;}
+
+/* Warning box */
+.warn-box{background:#FEF3C7;border-left:4px solid var(--amber);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;margin:10px 0;font-size:14px;}
+
+/* Permille */
+.permille-card{background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border:2px solid var(--purple);border-radius:var(--radius);padding:16px;margin:12px 0;text-align:center;}
+.permille-big{font-size:48px;font-weight:900;font-family:'Nunito',sans-serif;color:var(--purple);}
+.permille-label{font-size:13px;color:var(--mid);margin-top:4px;}
+
+@media(max-width:480px){
+  .day-tab .tab-label{display:none;}
+  .infographic{gap:6px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Pro<span>100</span>%</div>
+    <div class="module-badge">М3 — Найти целое G</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-text"><span id="progressText">День 1 из 4</span><span id="progressPct">0%</span></div>
+</div>
+
+<div class="main">
+  <div class="day-tabs">
+    <div class="day-tab active" id="tab1" onclick="switchDay(1)">
+      <span class="tab-num">1</span><span class="tab-label">Через 1%</span>
+    </div>
+    <div class="day-tab" id="tab2" onclick="switchDay(2)">
+      <span class="tab-num">2</span><span class="tab-label">Бабочка</span>
+    </div>
+    <div class="day-tab" id="tab3" onclick="switchDay(3)">
+      <span class="tab-num">3</span><span class="tab-label">&gt;100% и &lt;1%</span>
+    </div>
+    <div class="day-tab" id="tab4" onclick="switchDay(4)">
+      <span class="tab-num">4</span><span class="tab-label">Промилле ‰</span>
+    </div>
+  </div>
+
+<!-- ══ ДЕНЬ 1 ══ -->
+<div class="day-content active" id="day1">
+  <div class="day-banner d1">
+    <div class="day-title">День 1 — Найти целое G</div>
+    <div class="day-sub">Через 1% и формулу</div>
+  </div>
+
+  <!-- Таблиця позначень -->
+  <div class="card">
+    <div class="task-title">📌 Обозначения в разных странах</div>
+    <table class="country-table">
+      <thead>
+        <tr>
+          <th class="th-gray"></th>
+          <th class="th-teal">🇩🇪 Deutsch</th>
+          <th class="th-blue">🇬🇧 English</th>
+          <th class="th-amber">🇺🇦 Украинский</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Целое (100%)</strong></td>
+          <td>Grundwert <strong>G</strong></td>
+          <td>Whole <strong>W</strong></td>
+          <td>Целое <strong>G</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Часть</strong></td>
+          <td>Prozentwert <strong>W</strong></td>
+          <td>Part <strong>P</strong></td>
+          <td>Часть <strong>W</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Процент</strong></td>
+          <td>Prozentsatz <strong>p%</strong></td>
+          <td>Rate <strong>r%</strong></td>
+          <td>Процент <strong>p%</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Вопрос</strong></td>
+          <td><em>Wie viel sind 100%?</em></td>
+          <td><em>What is the whole?</em></td>
+          <td><em>Сколько всего?</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Три числа -->
+  <div class="card">
+    <div class="task-title">📌 Что мы уже умеем — и что изучаем сегодня</div>
+    <div class="card-info teal">
+      <div class="info-body">
+        В <strong>Модуле 2</strong> мы знали <strong>целое G</strong> и искали <strong>часть W</strong>:<br>
+        Пример: 20% от 300 = ?<br>
+        1% от 300 = 3 → 20% = 3 × 20 = <strong>60</strong>
+      </div>
+    </div>
+    <div class="card-info blue">
+      <div class="info-body">
+        Сегодня — <strong>наоборот</strong>. Знаем <strong>часть W</strong> и <strong>процент p%</strong>, ищем <strong>целое G</strong>:<br>
+        Пример: 60 — это 20% от G. G = ?
+      </div>
+    </div>
+
+    <!-- Инфографика -->
+    <div class="infographic">
+      <div class="icon-card blue">
+        <div class="icon-circle" style="background:var(--blue);color:white;font-size:20px;font-weight:900;">G</div>
+        <div class="icon-label" style="color:var(--blue);">🔵 Целое</div>
+        <div class="icon-sub">100% — ищем!</div>
+      </div>
+      <div class="icon-card amber">
+        <div class="icon-circle" style="background:var(--amber);color:white;font-size:20px;font-weight:900;">W</div>
+        <div class="icon-label" style="color:var(--amber);">🟡 Часть</div>
+        <div class="icon-sub">знаем = 60</div>
+      </div>
+      <div class="icon-card red">
+        <div class="icon-circle" style="background:var(--red);color:white;font-size:20px;font-weight:900;">p%</div>
+        <div class="icon-label" style="color:var(--red);">🔴 Процент</div>
+        <div class="icon-sub">знаем = 20%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Метод 1 -->
+  <div class="card">
+    <div class="task-title">📌 Метод 1 — Через 1%</div>
+    <div class="dialog">
+      <div class="avatar tim">Т</div>
+      <div class="bubble tim">Мы знаем, что 60 — это 20%. Как найти 100%?</div>
+    </div>
+    <div class="dialog">
+      <div class="avatar sofia">С</div>
+      <div class="bubble sofia">Сначала найдём 1% — а потом умножим на 100!</div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div>
+        <strong>Найди 1% от G</strong><br>
+        <span style="font-size:13px;color:var(--mid);">Если 20% = 60, то 1% = 60 ÷ 20</span>
+        <div class="code-block">1% = W ÷ p
+1% = 60 ÷ 20 = 3</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Найди 100% (= G)</strong><br>
+        <span style="font-size:13px;color:var(--mid);">Умножаем 1% на 100</span>
+        <div class="code-block">G = 1% × 100
+G = 3 × 100 = 300</div>
+      </div>
+    </div>
+    <div class="card-info green">
+      <div class="info-body">✅ Проверка: 20% от 300 = 60 ✓</div>
+    </div>
+  </div>
+
+  <!-- Метод 2 -->
+  <div class="card">
+    <div class="task-title">📌 Метод 2 — Формула</div>
+    <div style="text-align:center;padding:16px 0;">
+      <div style="font-size:24px;font-weight:900;font-family:'Nunito',sans-serif;color:var(--teal);">G = W × 100 ÷ p</div>
+      <div style="font-size:13px;color:var(--mid);margin-top:6px;">Два шага — в одной строке</div>
+    </div>
+    <div class="code-block">G = 60 × 100 ÷ 20
+G = 6000 ÷ 20
+G = 300</div>
+    <div class="dialog">
+      <div class="avatar tim">Т</div>
+      <div class="bubble tim">Это тот же самый результат, что и через 1%!</div>
+    </div>
+    <div class="dialog">
+      <div class="avatar sofia">С</div>
+      <div class="bubble sofia">Именно. Формула — это просто два шага, записанные короче.</div>
+    </div>
+  </div>
+
+  <!-- Таблица быстрого счёта -->
+  <div class="card">
+    <div class="task-title">📌 Таблица быстрого счёта</div>
+    <table class="quick-table">
+      <tr><th>Знаем p%</th><th>Как найти G</th><th>Пример</th></tr>
+      <tr><td><strong>50%</strong></td><td>G = W × 2</td><td>30 это 50% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>25%</strong></td><td>G = W × 4</td><td>15 это 25% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>20%</strong></td><td>G = W × 5</td><td>12 это 20% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>10%</strong></td><td>G = W × 10</td><td>6 это 10% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>1%</strong></td><td>G = W × 100</td><td>3 это 1% → G = <strong>300</strong></td></tr>
+    </table>
+    <div class="dialog">
+      <div class="avatar tim">Т</div>
+      <div class="bubble tim">Это как таблица умножения — запомнил и считаешь без карандаша!</div>
+    </div>
+  </div>
+
+  <!-- Задание 1.1 -->
+  <div class="card">
+    <div class="task-num">★ Задание 1.1</div>
+    <div class="task-title">Распознай, что ищется</div>
+    <p style="font-size:14px;margin-bottom:12px;">Прочитай задачу. Определи G, W и p%. Где неизвестное — поставь «?».</p>
+    <table class="data-table blue">
+      <tr><th>Задача</th><th>🔵 G</th><th>🟡 W</th><th>🔴 p%</th></tr>
+      <tr>
+        <td>а) 30 детей пришли на праздник — это 50% класса. Сколько всего в классе?</td>
+        <td><strong>?</strong></td><td>30</td><td>50%</td>
+      </tr>
+      <tr>
+        <td>б) В кружке 12 учеников — это 10% школы. Сколько учеников в школе?</td>
+        <td><strong>?</strong></td><td>12</td><td>10%</td>
+      </tr>
+      <tr>
+        <td>в) Петя сэкономил 40€ — это 20% зарплаты. Какая зарплата?</td>
+        <td><strong>?</strong></td><td>40€</td><td>20%</td>
+      </tr>
+    </table>
+    <div class="warn-box">💡 Спрашивай себя: <em>«Сколько всего?»</em> — это и есть G.</div>
+  </div>
+
+  <!-- Задание 1.2 -->
+  <div class="card">
+    <div class="task-num">★ Задание 1.2</div>
+    <div class="task-title">Найди G через 1%</div>
+    <p style="font-size:14px;margin-bottom:12px;">Запиши два шага для каждого примера.</p>
+    <div id="t12_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="check12()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset12()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans12"></div>
+  </div>
+
+  <!-- Задание 1.3 -->
+  <div class="card">
+    <div class="task-num">★ Задание 1.3</div>
+    <div class="task-title">Найди G по формуле</div>
+    <p style="font-size:14px;margin-bottom:12px;"><strong>Формула:</strong> G = W × 100 ÷ p</p>
+    <div id="t13_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="check13()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset13()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans13"></div>
+  </div>
+
+  <!-- Задание 1.4 -->
+  <div class="card">
+    <div class="task-num">★★ Задание 1.4</div>
+    <div class="task-title">В уме — без карандаша!</div>
+    <p style="font-size:14px;margin-bottom:12px;">Используй таблицу быстрого счёта.</p>
+    <div id="t14_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="check14()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset14()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans14"></div>
+  </div>
+
+  <!-- Задание 1.5 -->
+  <div class="card">
+    <div class="task-num">★★★ Задание 1.5</div>
+    <div class="task-title">Реальные задачи</div>
+    <div id="t15_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="check15()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset15()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans15"></div>
+  </div>
+
+</div>
+<!-- /ДЕНЬ 1 -->
+
+<!-- ══ ДЕНЬ 2 ══ -->
+<div class="day-content" id="day2">
+  <div class="day-banner d2">
+    <div class="day-title">День 2 — Пропорция и бабочка 🦋</div>
+    <div class="day-sub">Ещё один способ — и понимаем, откуда берётся формула</div>
+  </div>
+
+  <div class="card">
+    <div class="task-title">📌 Два способа — один ответ</div>
+    <div class="dialog">
+      <div class="avatar tim">Т</div>
+      <div class="bubble tim">В День 1 мы нашли формулу. Сегодня — ещё один способ: пропорция и бабочка!</div>
+    </div>
+    <div class="dialog">
+      <div class="avatar sofia">С</div>
+      <div class="bubble sofia">Бабочка помогает понять, откуда берётся формула. Выбирай, что удобнее.</div>
+    </div>
+  </div>
+
+  <!-- Пропорция -->
+  <div class="card">
+    <div class="task-title">📌 Способ 1 — Пропорция</div>
+    <p style="font-size:14px;margin-bottom:12px;">Записываем то, что знаем, в таблицу:</p>
+    <table class="data-table blue">
+      <tr><th></th><th>Часть</th><th>Процент</th></tr>
+      <tr><td><strong>Целое</strong></td><td>G</td><td>100%</td></tr>
+      <tr><td><strong>Дано</strong></td><td>W</td><td>p%</td></tr>
+    </table>
+    <div class="card-info blue" style="margin-top:12px;">
+      <div class="info-body">
+        Читаем: «G относится к 100% так же, как W относится к p%»<br><br>
+        <strong>G ÷ 100 = W ÷ p</strong><br><br>
+        Или то же самое: <strong>G = W × 100 ÷ p</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Бабочка -->
+  <div class="card">
+    <div class="task-title">📌 Способ 2 — Бабочка 🦋</div>
+    <p style="font-size:14px;margin-bottom:12px;">Перекрёстное умножение — и получается бабочка:</p>
+
+    <!-- SVG метелика -->
+    <div class="butterfly">
+      <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Рамки дробей -->
+        <rect x="20" y="30" width="100" height="100" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <rect x="200" y="30" width="100" height="100" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+
+        <!-- Линия дробу -->
+        <line x1="35" y1="80" x2="105" y2="80" stroke="#1E40AF" stroke-width="2.5"/>
+        <line x1="215" y1="80" x2="305" y2="80" stroke="#92400E" stroke-width="2.5"/>
+
+        <!-- Знак = -->
+        <text x="155" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#64748B">=</text>
+
+        <!-- Числа -->
+        <text x="70" y="65" text-anchor="middle" font-size="20" font-weight="800" fill="#1E40AF">G</text>
+        <text x="70" y="110" text-anchor="middle" font-size="20" font-weight="800" fill="#1E40AF">100</text>
+        <text x="250" y="65" text-anchor="middle" font-size="20" font-weight="800" fill="#92400E">W</text>
+        <text x="250" y="110" text-anchor="middle" font-size="20" font-weight="800" fill="#92400E">p</text>
+
+        <!-- Стрелки перехресного множення -->
+        <path d="M 105 110 Q 155 140 200 65" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arr1)"/>
+        <path d="M 105 65 Q 155 20 200 110" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arr2)"/>
+
+        <defs>
+          <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#16A34A"/>
+          </marker>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#DC2626"/>
+          </marker>
+        </defs>
+
+        <!-- Подписи стрелок -->
+        <text x="160" y="148" text-anchor="middle" font-size="11" fill="#16A34A" font-weight="700">G × p</text>
+        <text x="160" y="16" text-anchor="middle" font-size="11" fill="#DC2626" font-weight="700">W × 100</text>
+      </svg>
+    </div>
+
+    <div style="text-align:center;margin:8px 0;">
+      <strong style="font-size:18px;color:var(--dark);">G × p = W × 100</strong>
+    </div>
+    <div class="card-info teal" style="margin-top:8px;">
+      <div class="info-body">Отсюда: <strong>G = W × 100 ÷ p</strong> — та же формула, что и в День 1!</div>
+    </div>
+  </div>
+
+  <!-- Пример -->
+  <div class="card">
+    <div class="task-title">📌 Пример — бабочкой</div>
+    <div class="card-info blue">
+      <div class="info-body"><strong>Задача:</strong> 15 — это 25% от G. Найди G.</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div>
+        <strong>Запиши пропорцию</strong>
+        <div class="code-block">G / 100 = 15 / 25</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Перекрёстное умножение (бабочка)</strong>
+        <div class="code-block">G × 25 = 15 × 100
+G × 25 = 1500</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div>
+        <strong>Найди G</strong>
+        <div class="code-block">G = 1500 ÷ 25
+G = 60</div>
+      </div>
+    </div>
+    <div class="card-info green">
+      <div class="info-body">✅ Проверка: 25% от 60 = 15 ✓</div>
+    </div>
+  </div>
+
+  <!-- Задание 2.1 -->
+  <div class="card">
+    <div class="task-num">★ Задание 2.1</div>
+    <div class="task-title">Запиши пропорцию — без вычислений</div>
+    <div id="t21_wrap"></div>
+    <div class="warn-box">💡 Сначала всегда пишем G и 100% — потом то, что знаем.</div>
+  </div>
+
+  <!-- Задание 2.2 -->
+  <div class="card">
+    <div class="task-num">★ Задание 2.2</div>
+    <div class="task-title">Бабочка: заполни пропуски</div>
+    <div id="t22_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check blue" onclick="check22()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset22()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans22"></div>
+  </div>
+
+  <!-- Задание 2.3 -->
+  <div class="card">
+    <div class="task-num">★★ Задание 2.3</div>
+    <div class="task-title">Реши бабочкой</div>
+    <div id="t23_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check blue" onclick="check23()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset23()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans23"></div>
+  </div>
+
+  <!-- Задание 2.4 -->
+  <div class="card">
+    <div class="task-num">★★★ Задание 2.4</div>
+    <div class="task-title">Реальные задачи — бабочкой</div>
+    <div id="t24_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check blue" onclick="check24()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset24()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans24"></div>
+  </div>
+
+</div>
+<!-- /ДЕНЬ 2 -->
+
+<!-- ══ ДЕНЬ 3 ══ -->
+<div class="day-content" id="day3">
+  <div class="day-banner d3">
+    <div class="day-title">День 3 — Нестандартные проценты</div>
+    <div class="day-sub">p% &gt; 100% и p% &lt; 1%</div>
+  </div>
+
+  <div class="card">
+    <div class="task-title">📌 Идея дня</div>
+    <div class="dialog">
+      <div class="avatar tim">Т</div>
+      <div class="bubble tim">Формула та же — G = W × 100 ÷ p. Но сегодня проценты необычные.</div>
+    </div>
+    <div class="dialog">
+      <div class="avatar sofia">С</div>
+      <div class="bubble sofia">Больше 100% или меньше 1% — главное не испугаться! И перед счётом подумай: G больше или меньше W?</div>
+    </div>
+  </div>
+
+  <!-- Таблиця подсказка -->
+  <div class="card">
+    <div class="task-title">📌 Чего ожидать от ответа</div>
+    <table class="quick-table">
+      <tr><th>Процент p%</th><th>G по сравнению с W</th><th>Пример</th></tr>
+      <tr><td>p% &lt; 100%</td><td>G <strong>больше</strong> W</td><td>обычный случай</td></tr>
+      <tr><td>p% = 100%</td><td>G <strong>равно</strong> W</td><td>W и G одинаковые</td></tr>
+      <tr><td>p% &gt; 100%</td><td>G <strong>меньше</strong> W</td><td>зарплата выросла</td></tr>
+      <tr><td>p% &lt; 1%</td><td>G <strong>намного больше</strong> W</td><td>концентрация веществ</td></tr>
+    </table>
+  </div>
+
+  <!-- Випадок 1 -->
+  <div class="card">
+    <div class="task-title">📌 Случай 1 — p% &gt; 100%: часть больше целого</div>
+    <div class="card-info purple">
+      <div class="info-title">Когда такое бывает?</div>
+      <div class="info-body">
+        💰 Новая зарплата <strong>выросла</strong> — новая больше старой<br>
+        🛒 Цена <strong>повысилась</strong> — новая больше старой
+      </div>
+    </div>
+    <div class="card-info blue">
+      <div class="info-body"><strong>Задача:</strong> Новая зарплата Петра 2400€ — это 120% от старой. Какая была старая зарплата?</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div><strong>Ожидаем:</strong> p% = 120% &gt; 100% → G &lt; W → G &lt; 2400€ ✓</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Считаем по формуле</strong>
+        <div class="code-block">G = 2400 × 100 ÷ 120
+G = 240000 ÷ 120
+G = 2000€</div>
+      </div>
+    </div>
+    <div class="card-info green">
+      <div class="info-body">✅ Проверка: 2000 × 120 ÷ 100 = 2400 ✓</div>
+    </div>
+  </div>
+
+  <!-- Випадок 2 -->
+  <div class="card">
+    <div class="task-title">📌 Случай 2 — p% &lt; 1%: целое очень большое</div>
+    <div class="card-info purple">
+      <div class="info-title">Когда такое бывает?</div>
+      <div class="info-body">
+        💊 Концентрация лекарства в растворе<br>
+        🌊 Примеси в воде<br>
+        💶 Очень маленькая банковская ставка
+      </div>
+    </div>
+    <div class="card-info blue">
+      <div class="info-body"><strong>Задача:</strong> В растворе 6 г соли — это 0,5% от общего объёма. Сколько всего раствора?</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div><strong>Ожидаем:</strong> p% = 0,5% &lt; 1% → G намного больше W → G &gt;&gt; 6г ✓</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Считаем по формуле</strong>
+        <div class="code-block">G = 6 × 100 ÷ 0,5
+G = 600 ÷ 0,5
+G = 1200г</div>
+      </div>
+    </div>
+    <div class="card-info green">
+      <div class="info-body">✅ Проверка: 0,5% от 1200 = 6 ✓<br>💡 Чем <strong>меньше</strong> процент — тем <strong>больше</strong> целое.</div>
+    </div>
+  </div>
+
+  <!-- Задание 3.1 -->
+  <div class="card">
+    <div class="task-num">★ Задание 3.1</div>
+    <div class="task-title">Определи, чего ожидать — без вычислений</div>
+    <div id="t31_sel"></div>
+    <div class="btn-row">
+      <button class="btn-check purple" onclick="check31()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset31()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans31"></div>
+  </div>
+
+  <!-- Задание 3.2 -->
+  <div class="card">
+    <div class="task-num">★★ Задание 3.2</div>
+    <div class="task-title">p% &gt; 100%: найди старую зарплату</div>
+    <div id="t32_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check purple" onclick="check32()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset32()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans32"></div>
+  </div>
+
+  <!-- Задание 3.3 -->
+  <div class="card">
+    <div class="task-num">★★ Задание 3.3</div>
+    <div class="task-title">p% &gt; 100%: найди старую цену</div>
+    <div id="t33_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check purple" onclick="check33()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset33()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans33"></div>
+  </div>
+
+  <!-- Задание 3.4 -->
+  <div class="card">
+    <div class="task-num">★★ Задание 3.4</div>
+    <div class="task-title">p% &lt; 1%: маленький процент — большое целое</div>
+    <div id="t34_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check purple" onclick="check34()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset34()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans34"></div>
+  </div>
+
+  <!-- Задание 3.5 -->
+  <div class="card">
+    <div class="task-num">★★★ Задание 3.5</div>
+    <div class="task-title">Микс: определи тип и реши</div>
+    <div id="t35_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check purple" onclick="check35()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset35()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans35"></div>
+  </div>
+
+</div>
+<!-- /ДЕНЬ 3 -->
+
+<!-- ══ ДЕНЬ 4 ══ -->
+<div class="day-content" id="day4">
+  <div class="day-banner d4">
+    <div class="day-title">День 4 — Промилле ‰ и микс модуля</div>
+    <div class="day-sub">Тысячная часть + все типы задач</div>
+  </div>
+
+  <!-- Что такое промилле -->
+  <div class="card">
+    <div class="task-title">📌 Что такое промилле?</div>
+    <div class="permille-card">
+      <div class="permille-big">‰</div>
+      <div class="permille-label">одна тысячная — в 10 раз меньше процента</div>
+    </div>
+    <table class="quick-table">
+      <tr><th></th><th>Процент %</th><th>Промилле ‰</th></tr>
+      <tr><td><strong>Значение</strong></td><td>1 из 100</td><td>1 из 1000</td></tr>
+      <tr><td><strong>Запись</strong></td><td>5% = 0,05</td><td>5‰ = 0,005</td></tr>
+      <tr><td><strong>Формула W</strong></td><td>G × p ÷ 100</td><td>G × p ÷ 1000</td></tr>
+      <tr><td><strong>Формула G</strong></td><td>W × 100 ÷ p</td><td>W × 1000 ÷ p</td></tr>
+    </table>
+    <div class="dialog">
+      <div class="avatar tim">Т</div>
+      <div class="bubble tim">То есть промилле — это как процент, но делим на 1000 вместо 100?</div>
+    </div>
+    <div class="dialog">
+      <div class="avatar sofia">С</div>
+      <div class="bubble sofia">Именно! Всего одно отличие в формуле.</div>
+    </div>
+  </div>
+
+  <!-- Где встречается -->
+  <div class="card">
+    <div class="task-title">📌 Где встречается промилле?</div>
+    <div class="infographic">
+      <div class="icon-card teal">
+        <div style="font-size:32px;margin-bottom:8px;">🍺</div>
+        <div class="icon-label">Алкоголь</div>
+        <div class="icon-sub">Лимит в DE: 0,5‰</div>
+      </div>
+      <div class="icon-card blue">
+        <div style="font-size:32px;margin-bottom:8px;">🌊</div>
+        <div class="icon-label">Солёность</div>
+        <div class="icon-sub">Чёрное море: 18‰</div>
+      </div>
+      <div class="icon-card amber">
+        <div style="font-size:32px;margin-bottom:8px;">💰</div>
+        <div class="icon-label">Банк</div>
+        <div class="icon-sub">Ставки за день</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Пример -->
+  <div class="card">
+    <div class="task-title">📌 Пример — найти G через промилле</div>
+    <div class="card-info red">
+      <div class="info-body"><strong>Задача:</strong> У человека в крови 1,5 г алкоголя — это 3‰. Сколько весит кровь?</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div>
+        <strong>Формула для промилле</strong>
+        <div class="code-block">G = W × 1000 ÷ p</div>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Подставляем</strong>
+        <div class="code-block">G = 1,5 × 1000 ÷ 3
+G = 1500 ÷ 3
+G = 500г</div>
+      </div>
+    </div>
+    <div class="card-info green">
+      <div class="info-body">✅ Проверка: 3‰ от 500г = 500 × 3 ÷ 1000 = 1,5г ✓</div>
+    </div>
+  </div>
+
+  <!-- Задание 4.1 -->
+  <div class="card">
+    <div class="task-num">★ Задание 4.1</div>
+    <div class="task-title">Переведи</div>
+    <div id="t41_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check red" onclick="check41()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset41()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans41"></div>
+  </div>
+
+  <!-- Задание 4.2 -->
+  <div class="card">
+    <div class="task-num">★★ Задание 4.2</div>
+    <div class="task-title">Задачи на промилле</div>
+    <div id="t42_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check red" onclick="check42()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset42()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans42"></div>
+  </div>
+
+  <!-- Задание 4.3 -->
+  <div class="card">
+    <div class="task-num">★★★ Задание 4.3</div>
+    <div class="task-title">Микс всего модуля</div>
+    <div id="t43_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check red" onclick="check43()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset43()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans43"></div>
+  </div>
+
+</div>
+<!-- /ДЕНЬ 4 -->
+
+</div><!-- /main -->
+
+<script>
+// ── UTILS ──
+const taskDone={};const dayDone={};
+function val(id){const e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+function strVal(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function showAnswer(id,html,ok){
+  const el=document.getElementById(id);
+  el.innerHTML=html;el.className='answer-box visible';
+  el.style.background=ok?'#DCFCE7':'#FEE2E2';
+  el.style.borderLeft='4px solid '+(ok?'#16A34A':'#DC2626');
+}
+function updateProgress(){
+  const total=4,done=Object.values(dayDone).filter(Boolean).length;
+  const pct=done/total*100;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressPct').textContent=Math.round(pct)+'%';
+}
+function checkDayComplete(day){
+  const req={
+    0:['t12','t13','t14','t15'],
+    1:['t22','t23','t24'],
+    2:['t31','t32','t33','t34','t35'],
+    3:['t41','t42','t43']
+  };
+  if(req[day]&&req[day].every(t=>taskDone[t])&&!dayDone[day]){
+    dayDone[day]=true;updateProgress();
+    document.getElementById('tab'+(day+1)).classList.add('done');
+  }
+}
+function switchDay(n){
+  document.querySelectorAll('.day-content').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('day'+n).classList.add('active');
+  document.getElementById('tab'+n).classList.add('active');
+  document.getElementById('progressText').textContent='День '+n+' з 4';
+}
+function inp(id,w,ph,cls){
+  return `<input type="number" id="${id}" class="fill-input${cls?' '+cls:''}" style="width:${w||64}px;" placeholder="${ph||'?'}">`;
+}
+function checkInputs(ids,answers,ansId,taskKey,day){
+  let ok=true,msgs=[];
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const v=parseFloat(el.value);
+    const a=answers[i];
+    el.classList.remove('correct','wrong');
+    if(isNaN(v)){msgs.push(`❌ ${String.fromCharCode(1072+i)}): не заполнено`);ok=false;}
+    else if(Math.abs(v-a)<0.1){msgs.push(`✅ ${String.fromCharCode(1072+i)}): верно!`);el.classList.add('correct');}
+    else{msgs.push(`❌ ${String.fromCharCode(1072+i)}): ответ: ${a}`);ok=false;el.classList.add('wrong');}
+  });
+  showAnswer(ansId,msgs.join('<br>'),ok);
+  if(ok){taskDone[taskKey]=true;checkDayComplete(day);}
+}
+function resetInputs(ids,ansId){
+  ids.forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.classList.remove('correct','wrong');}});
+  const el=document.getElementById(ansId);if(el){el.className='answer-box';el.textContent='';}
+}
+
+// ── ДЕНЬ 1 ──
+
+// Task 1.2 — через 1%
+(function(){
+  const items=[
+    {label:'а) 10 — это 50% от G',step1:'10 ÷ 50',ans1:0.2,step2:'× 100',ans2:20},
+    {label:'б) 6 — это 10% от G',step1:'6 ÷ 10',ans1:0.6,step2:'× 100',ans2:60},
+    {label:'в) 15 — это 25% от G',step1:'15 ÷ 25',ans1:0.6,step2:'× 100',ans2:60},
+    {label:'г) 8 — это 20% от G',step1:'8 ÷ 20',ans1:0.4,step2:'× 100',ans2:40},
+    {label:'д) 20 — это 50% от G',step1:'20 ÷ 50',ans1:0.4,step2:'× 100',ans2:40},
+    {label:'е) 12 — это 10% от G',step1:'12 ÷ 10',ans1:1.2,step2:'× 100',ans2:120},
+  ];
+  const wrap=document.getElementById('t12_wrap');
+  let html='<table class="data-table blue"><tr><th>Пример</th><th>Шаг 1: 1% =</th><th>Шаг 2: G =</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr><td>${it.label}</td>
+    <td>${it.step1} = ${inp('t12a'+i,56,'?','yellow')}</td>
+    <td>${inp('t12b'+i,56,'?','yellow')} ${it.step2} = ${inp('t12c'+i,64,'?')}</td></tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check12=()=>{
+    const ids=[],ans=[];
+    items.forEach((it,i)=>{ids.push('t12a'+i,'t12b'+i,'t12c'+i);ans.push(it.ans1,it.ans1,it.ans2);});
+    checkInputs(ids,ans,'ans12','t12',0);
+  };
+  window.reset12=()=>resetInputs(items.flatMap((_,i)=>['t12a'+i,'t12b'+i,'t12c'+i]),'ans12');
+})();
+
+// Task 1.3 — формула
+(function(){
+  const items=[
+    {label:'а) 20 — это 50% от G',ans:40},
+    {label:'б) 30 — это 25% от G',ans:120},
+    {label:'в) 14 — это 10% от G',ans:140},
+    {label:'г) 16 — это 20% от G',ans:80},
+    {label:'д) 9 — это 50% от G',ans:18},
+    {label:'е) 25 — это 25% от G',ans:100},
+  ];
+  const wrap=document.getElementById('t13_wrap');
+  let html='<table class="data-table blue"><tr><th>Пример</th><th>G =</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr><td>${it.label}</td><td>${inp('t13_'+i,72,'?')}</td></tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check13=()=>checkInputs(items.map((_,i)=>'t13_'+i),items.map(it=>it.ans),'ans13','t13',0);
+  window.reset13=()=>resetInputs(items.map((_,i)=>'t13_'+i),'ans13');
+})();
+
+// Task 1.4 — в уме
+(function(){
+  const items=[
+    {label:'а) 20 — это 50% от G',hint:'× 2',ans:40},
+    {label:'б) 15 — это 25% от G',hint:'× 4',ans:60},
+    {label:'в) 8 — это 10% от G',hint:'× 10',ans:80},
+    {label:'г) 12 — это 20% от G',hint:'× 5',ans:60},
+    {label:'д) 7 — это 10% от G',hint:'× 10',ans:70},
+    {label:'е) 25 — это 50% от G',hint:'× 2',ans:50},
+    {label:'ж) 3 — это 1% от G',hint:'× 100',ans:300},
+    {label:'з) 18 — это 25% от G',hint:'× 4',ans:72},
+  ];
+  const wrap=document.getElementById('t14_wrap');
+  let html='<table class="data-table blue"><tr><th>Пример</th><th>Подсказка</th><th>G =</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr><td>${it.label}</td><td style="color:var(--mid);font-style:italic;">${it.hint}</td><td>${inp('t14_'+i,72,'?')}</td></tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check14=()=>checkInputs(items.map((_,i)=>'t14_'+i),items.map(it=>it.ans),'ans14','t14',0);
+  window.reset14=()=>resetInputs(items.map((_,i)=>'t14_'+i),'ans14');
+})();
+
+// Task 1.5 — реальные задачи
+(function(){
+  const items=[
+    {q:'а) На Zoom пришло 6 учеников — это 25% группы. Сколько учеников в группе?',ans:24,unit:'ученики'},
+    {q:'б) Тим сделал 20 заданий — это 10% всех. Сколько заданий всего?',ans:200,unit:'заданий'},
+    {q:'в) Мама потратила 40€ на овощи — это 20% недельного бюджета. Какой бюджет?',ans:200,unit:'€'},
+    {q:'г) Петя пробежал 6 км — это 25% маршрута. Какой маршрут?',ans:24,unit:'км'},
+    {q:'д) София сэкономила 15€ — это 50% карманных денег за месяц. Сколько в месяц?',ans:30,unit:'€'},
+  ];
+  const wrap=document.getElementById('t15_wrap');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item">
+      <div class="sub-title">${it.q}</div>
+      <div class="task-row">G = ${inp('t15_'+i,80,'?')} ${it.unit}</div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  window.check15=()=>checkInputs(items.map((_,i)=>'t15_'+i),items.map(it=>it.ans),'ans15','t15',0);
+  window.reset15=()=>resetInputs(items.map((_,i)=>'t15_'+i),'ans15');
+})();
+
+// ── ДЕНЬ 2 ──
+
+// Task 2.1 — запись пропорции (информационно)
+(function(){
+  const items=[
+    {label:'а) 10 — это 50% от G',prop:'G → 100% / 10 → 50%'},
+    {label:'б) 6 — это 20% от G',prop:'G → 100% / 6 → 20%'},
+    {label:'в) 9 — это 25% от G',prop:'G → 100% / 9 → 25%'},
+    {label:'г) 14 — это 10% от G',prop:'G → 100% / 14 → 10%'},
+  ];
+  const wrap=document.getElementById('t21_wrap');
+  let html='<table class="data-table blue"><tr><th>Пример</th><th>Пропорция</th></tr>';
+  items.forEach(it=>{
+    html+=`<tr><td>${it.label}</td><td style="font-family:monospace;color:var(--blue-d);">${it.prop}</td></tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+})();
+
+// Task 2.2 — метелик: заповни пропуски
+(function(){
+  const items=[
+    {prop:'G/100 = 10/50',p:50,w:10,ans:20},
+    {prop:'G/100 = 6/20',p:20,w:6,ans:30},
+    {prop:'G/100 = 9/25',p:25,w:9,ans:36},
+    {prop:'G/100 = 14/10',p:10,w:14,ans:140},
+    {prop:'G/100 = 12/50',p:50,w:12,ans:24},
+    {prop:'G/100 = 8/25',p:25,w:8,ans:32},
+  ];
+  const wrap=document.getElementById('t22_wrap');
+  let html='<table class="data-table blue"><tr><th>Пропорция</th><th>Бабочка</th><th>G =</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr>
+      <td style="font-family:monospace;">${it.prop}</td>
+      <td style="font-size:13px;">G × ${inp('t22a'+i,40,'?')} = ${inp('t22b'+i,40,'?')} × 100</td>
+      <td>${inp('t22c'+i,64,'?')}</td>
+    </tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check22=()=>{
+    const ids=[],ans=[];
+    items.forEach((it,i)=>{ids.push('t22a'+i,'t22b'+i,'t22c'+i);ans.push(it.p,it.w,it.ans);});
+    checkInputs(ids,ans,'ans22','t22',1);
+  };
+  window.reset22=()=>resetInputs(items.flatMap((_,i)=>['t22a'+i,'t22b'+i,'t22c'+i]),'ans22');
+})();
+
+// Task 2.3 — розв'яжи метеликом
+(function(){
+  const items=[
+    {label:'а) 20 — это 50% от G',ans:40},
+    {label:'б) 15 — это 25% от G',ans:60},
+    {label:'в) 8 — это 10% от G',ans:80},
+    {label:'г) 16 — это 20% от G',ans:80},
+    {label:'д) 6 — это 50% от G',ans:12},
+    {label:'е) 30 — это 25% от G',ans:120},
+  ];
+  const wrap=document.getElementById('t23_wrap');
+  let html='<table class="data-table blue"><tr><th>Пример</th><th>G =</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr><td>${it.label}</td><td>${inp('t23_'+i,72,'?')}</td></tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check23=()=>checkInputs(items.map((_,i)=>'t23_'+i),items.map(it=>it.ans),'ans23','t23',1);
+  window.reset23=()=>resetInputs(items.map((_,i)=>'t23_'+i),'ans23');
+})();
+
+// Task 2.4 — реальные задачи метеликом
+(function(){
+  const items=[
+    {q:'а) София прочитала 20 страниц — это 25% книги. Сколько страниц в книге?',ans:80,unit:'страниц'},
+    {q:'б) В классе 12 мальчиков — это 50% класса. Сколько учеников в классе?',ans:24,unit:'ученики'},
+    {q:'в) Тим заработал 30€ — это 20% месячных карманных денег. Сколько в месяц?',ans:150,unit:'€'},
+    {q:'г) На вечеринку пришло 10 детей — это 25% приглашённых. Сколько пригласили?',ans:40,unit:'детей'},
+    {q:'д) Мама потратила 60€ на одежду — это 10% месячного бюджета. Какой бюджет?',ans:600,unit:'€'},
+  ];
+  const wrap=document.getElementById('t24_wrap');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item">
+      <div class="sub-title">${it.q}</div>
+      <div class="task-row">G = ${inp('t24_'+i,80,'?')} ${it.unit}</div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  window.check24=()=>checkInputs(items.map((_,i)=>'t24_'+i),items.map(it=>it.ans),'ans24','t24',1);
+  window.reset24=()=>resetInputs(items.map((_,i)=>'t24_'+i),'ans24');
+})();
+
+// ── ДЕНЬ 3 ──
+
+// Task 3.1 — выбор (больше/меньше/намного больше)
+(function(){
+  const items=[
+    {label:'а) Новая цена куртки 120€ — это 120% от старой',correct:'меньше'},
+    {label:'б) Петя собрал 30 грибов — это 50% от прошлогоднего количества',correct:'больше'},
+    {label:'в) В растворе 2 г соли — это 0,5% от объёма',correct:'намного больше'},
+    {label:'г) Новая зарплата 2600€ — это 130% от старой',correct:'меньше'},
+    {label:'д) Тим прочитал 40 страниц — это 25% книги',correct:'больше'},
+  ];
+  const wrap=document.getElementById('t31_sel');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item" style="margin-bottom:10px;">
+      <div class="sub-title">${it.label}</div>
+      <div class="task-row">G по сравнению с W:&nbsp;
+        <button class="pct-btn" id="t31_${i}_b" onclick="selT31(${i},'больше')">G &gt; W</button>
+        <button class="pct-btn" id="t31_${i}_m" onclick="selT31(${i},'меньше')">G &lt; W</button>
+        <button class="pct-btn" id="t31_${i}_n" onclick="selT31(${i},'намного больше')">G &gt;&gt; W</button>
+      </div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  const sel31={};
+  window.selT31=(i,v)=>{
+    sel31[i]=v;
+    ['больше','меньше','намного больше'].forEach(opt=>{
+      const key={'больше':'b','меньше':'m','намного больше':'n'}[opt];
+      const el=document.getElementById('t31_'+i+'_'+key);
+      if(el){el.className='pct-btn'+(opt===v?' selected':'');}
+    });
+  };
+  window.check31=()=>{
+    let ok=true,msgs=[];
+    items.forEach((it,i)=>{
+      const s=sel31[i];
+      if(!s){msgs.push(`❌ ${String.fromCharCode(1072+i)}): не выбрано`);ok=false;}
+      else if(s===it.correct){msgs.push(`✅ ${String.fromCharCode(1072+i)}): верно!`);}
+      else{msgs.push(`❌ ${String.fromCharCode(1072+i)}): правильно — ${it.correct}`);ok=false;}
+    });
+    showAnswer('ans31',msgs.join('<br>'),ok);
+    if(ok){taskDone['t31']=true;checkDayComplete(2);}
+  };
+  window.reset31=()=>{
+    Object.keys(sel31).forEach(k=>delete sel31[k]);
+    document.querySelectorAll('[id^="t31_"]').forEach(el=>{if(el.classList.contains('pct-btn'))el.className='pct-btn';});
+    const el=document.getElementById('ans31');if(el){el.className='answer-box';el.textContent='';}
+  };
+})();
+
+// Task 3.2 — стара зарплата
+(function(){
+  const items=[
+    {label:'а) Новая зарплата 2200€ — это 110% от старой',ans:2000,unit:'€'},
+    {label:'б) Новая зарплата 3000€ — это 150% от старой',ans:2000,unit:'€'},
+    {label:'в) Новая зарплата 1800€ — это 120% от старой',ans:1500,unit:'€'},
+    {label:'г) Новая зарплата 2600€ — это 130% от старой',ans:2000,unit:'€'},
+  ];
+  const wrap=document.getElementById('t32_wrap');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item">
+      <div class="sub-title">${it.label}</div>
+      <div class="task-row">Старая зарплата G = ${inp('t32_'+i,80,'?')} ${it.unit}</div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  window.check32=()=>checkInputs(items.map((_,i)=>'t32_'+i),items.map(it=>it.ans),'ans32','t32',2);
+  window.reset32=()=>resetInputs(items.map((_,i)=>'t32_'+i),'ans32');
+})();
+
+// Task 3.3 — стара цена
+(function(){
+  const items=[
+    {label:'а) Куртка стоит 120€ — это 150% от цены прошлого года',ans:80,unit:'€'},
+    {label:'б) Кофе 5€ — это 125% от цены год назад',ans:4,unit:'€'},
+    {label:'в) Квартира 800€ — это 160% от цены 5 лет назад',ans:500,unit:'€'},
+    {label:'г) Проезд 3,30€ — это 110% от старой цены',ans:3,unit:'€'},
+  ];
+  const wrap=document.getElementById('t33_wrap');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item">
+      <div class="sub-title">${it.label}</div>
+      <div class="task-row">Старая цена G = ${inp('t33_'+i,80,'?')} ${it.unit}</div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  window.check33=()=>checkInputs(items.map((_,i)=>'t33_'+i),items.map(it=>it.ans),'ans33','t33',2);
+  window.reset33=()=>resetInputs(items.map((_,i)=>'t33_'+i),'ans33');
+})();
+
+// Task 3.4 — p% < 1%
+(function(){
+  const items=[
+    {label:'а) Лекарство: 4 мг активного вещества — это 0,5% таблетки. Сколько весит таблетка?',ans:800,unit:'мг'},
+    {label:'б) В воде 3 г примесей — это 0,1% от объёма. Сколько всего воды?',ans:3000,unit:'г'},
+    {label:'в) Банк начислил 2€ процентов — это 0,4% от суммы на счёте. Какая сумма?',ans:500,unit:'€'},
+    {label:'г) В сплаве 5 г золота — это 0,25% от массы. Какова масса сплава?',ans:2000,unit:'г'},
+  ];
+  const wrap=document.getElementById('t34_wrap');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item">
+      <div class="sub-title">${it.label}</div>
+      <div class="task-row">G = ${inp('t34_'+i,80,'?')} ${it.unit}</div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  window.check34=()=>checkInputs(items.map((_,i)=>'t34_'+i),items.map(it=>it.ans),'ans34','t34',2);
+  window.reset34=()=>resetInputs(items.map((_,i)=>'t34_'+i),'ans34');
+})();
+
+// Task 3.5 — микс
+(function(){
+  const items=[
+    {label:'а) Новая цена чая 6€ — это 150% от старой',type:'p% > 100%',ans:4,unit:'€'},
+    {label:'б) Петя сэкономил 40€ — это 20% зарплаты',type:'базовый',ans:200,unit:'€'},
+    {label:'в) В растворе 1 г вещества — это 0,5%',type:'p% < 1%',ans:200,unit:'г'},
+    {label:'г) На Zoom пришло 15 учеников — это 25% группы',type:'базовый',ans:60,unit:'учеников'},
+    {label:'д) Новая зарплата 2750€ — это 110% от старой',type:'p% > 100%',ans:2500,unit:'€'},
+  ];
+  const wrap=document.getElementById('t35_wrap');
+  let html='<table class="data-table purple"><tr><th>Задача</th><th>Тип</th><th>G =</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr>
+      <td>${it.label}</td>
+      <td style="font-size:12px;color:var(--mid);">${it.type}</td>
+      <td>${inp('t35_'+i,80,'?')} ${it.unit}</td>
+    </tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check35=()=>checkInputs(items.map((_,i)=>'t35_'+i),items.map(it=>it.ans),'ans35','t35',2);
+  window.reset35=()=>resetInputs(items.map((_,i)=>'t35_'+i),'ans35');
+})();
+
+// ── ДЕНЬ 4 ──
+
+// Task 4.1 — переведи
+(function(){
+  const pctToP=[
+    {from:'1%',ans:10},
+    {from:'0,5%',ans:5},
+    {from:'2%',ans:20},
+    {from:'0,1%',ans:1},
+    {from:'3,5%',ans:35},
+  ];
+  const pToP=[
+    {from:'18‰',ans:1.8},
+    {from:'5‰',ans:0.5},
+    {from:'300‰',ans:30},
+    {from:'8‰',ans:0.8},
+  ];
+  const wrap=document.getElementById('t41_wrap');
+  let html='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">';
+  html+='<div><table class="data-table red"><tr><th>Процент %</th><th>Промилле ‰</th></tr>';
+  pctToP.forEach((it,i)=>{html+=`<tr><td>${it.from}</td><td>${inp('t41a'+i,64,'?')}‰</td></tr>`;});
+  html+='</table></div>';
+  html+='<div><table class="data-table red"><tr><th>Промилле ‰</th><th>Процент %</th></tr>';
+  pToP.forEach((it,i)=>{html+=`<tr><td>${it.from}</td><td>${inp('t41b'+i,64,'?')}%</td></tr>`;});
+  html+='</table></div></div>';
+  wrap.innerHTML=html;
+  window.check41=()=>{
+    const ids=pctToP.map((_,i)=>'t41a'+i).concat(pToP.map((_,i)=>'t41b'+i));
+    const ans=pctToP.map(it=>it.ans).concat(pToP.map(it=>it.ans));
+    checkInputs(ids,ans,'ans41','t41',3);
+  };
+  window.reset41=()=>resetInputs(
+    pctToP.map((_,i)=>'t41a'+i).concat(pToP.map((_,i)=>'t41b'+i)),'ans41');
+})();
+
+// Task 4.2 — задачи на промилле
+(function(){
+  const items=[
+    {q:'а) Водитель сдал тест — 0,5‰. У него 5000 г крови. Сколько граммов алкоголя?',ans:2.5,unit:'г',formula:'W = G × p ÷ 1000'},
+    {q:'б) Чёрное море — солёность 18‰. В 2000 г морской воды сколько соли?',ans:36,unit:'г',formula:'W = G × p ÷ 1000'},
+    {q:'в) В образце воды 0,9 г соли — это 3‰. Сколько всего воды?',ans:300,unit:'г',formula:'G = W × 1000 ÷ p'},
+    {q:'г) Банк начислил 4€ за день — это 2‰ от суммы. Какая сумма на счёте?',ans:2000,unit:'€',formula:'G = W × 1000 ÷ p'},
+  ];
+  const wrap=document.getElementById('t42_wrap');
+  let html='';
+  items.forEach((it,i)=>{
+    html+=`<div class="task-item">
+      <div class="sub-title">${it.q}</div>
+      <div style="font-size:12px;color:var(--mid);margin-bottom:6px;">Формула: ${it.formula}</div>
+      <div class="task-row">= ${inp('t42_'+i,80,'?')} ${it.unit}</div>
+    </div>`;
+  });
+  wrap.innerHTML=html;
+  window.check42=()=>checkInputs(items.map((_,i)=>'t42_'+i),items.map(it=>it.ans),'ans42','t42',3);
+  window.reset42=()=>resetInputs(items.map((_,i)=>'t42_'+i),'ans42');
+})();
+
+// Task 4.3 — микс всего модуля
+(function(){
+  const items=[
+    {label:'а) Тим сэкономил 30€ — это 25% карманных денег за год',type:'базовый G',ans:120,unit:'€'},
+    {label:'б) Новая зарплата 2750€ — это 110% от старой',type:'p% > 100%',ans:2500,unit:'€'},
+    {label:'в) В растворе 3 г вещества — это 0,5%',type:'p% < 1%',ans:600,unit:'г'},
+    {label:'г) Солёность образца 15‰. В 400 г воды сколько соли?',type:'промилле — W',ans:6,unit:'г'},
+    {label:'д) В крови 1 г алкоголя — это 2‰. Сколько весит кровь?',type:'промилле — G',ans:500,unit:'г'},
+    {label:'е) На спектакль пришло 80 человек — это 20% зала',type:'базовый G',ans:400,unit:'мест'},
+  ];
+  const wrap=document.getElementById('t43_wrap');
+  let html='<table class="data-table red"><tr><th>Задача</th><th>Тип</th><th>Ответ</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr>
+      <td>${it.label}</td>
+      <td style="font-size:12px;color:var(--mid);">${it.type}</td>
+      <td>${inp('t43_'+i,80,'?')} ${it.unit}</td>
+    </tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check43=()=>checkInputs(items.map((_,i)=>'t43_'+i),items.map(it=>it.ans),'ans43','t43',3);
+  window.reset43=()=>resetInputs(items.map((_,i)=>'t43_'+i),'ans43');
+})();
+
+</script>
+</body>
+</html>
