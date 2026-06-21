@@ -202,7 +202,7 @@ h1,h2,.badge,.task-title,.day-title{font-family:'Nunito',sans-serif;}
     <div class="day-sub">Через 1% и формулу</div>
   </div>
 
-  <!-- Таблиця позначень -->
+  <!-- Таблица обозначений -->
   <div class="card">
     <div class="task-title">📌 Обозначения в разных странах</div>
     <table class="country-table">
@@ -245,7 +245,7 @@ h1,h2,.badge,.task-title,.day-title{font-family:'Nunito',sans-serif;}
 
   <!-- Три числа -->
   <div class="card">
-    <div class="task-title">📌 Что мы уже умеем — и что изучаем сегодня</div>
+    <div class="task-title">📌 Что мы уже умеем — и чему учимся сегодня</div>
     <div class="card-info teal">
       <div class="info-body">
         В <strong>Модуле 2</strong> мы знали <strong>целое G</strong> и искали <strong>часть W</strong>:<br>
@@ -285,7 +285,7 @@ h1,h2,.badge,.task-title,.day-title{font-family:'Nunito',sans-serif;}
     <div class="task-title">📌 Метод 1 — Через 1%</div>
     <div class="dialog">
       <div class="avatar tim">Т</div>
-      <div class="bubble tim">Мы знаем, что 60 — это 20%. Как найти 100%?</div>
+      <div class="bubble tim">Знаем, что 60 — это 20%. Как найти 100%?</div>
     </div>
     <div class="dialog">
       <div class="avatar sofia">С</div>
@@ -340,11 +340,11 @@ G = 300</div>
     <div class="task-title">📌 Таблица быстрого счёта</div>
     <table class="quick-table">
       <tr><th>Знаем p%</th><th>Как найти G</th><th>Пример</th></tr>
-      <tr><td><strong>50%</strong></td><td>G = W × 2</td><td>30 это 50% → G = <strong>60</strong></td></tr>
-      <tr><td><strong>25%</strong></td><td>G = W × 4</td><td>15 это 25% → G = <strong>60</strong></td></tr>
-      <tr><td><strong>20%</strong></td><td>G = W × 5</td><td>12 это 20% → G = <strong>60</strong></td></tr>
-      <tr><td><strong>10%</strong></td><td>G = W × 10</td><td>6 это 10% → G = <strong>60</strong></td></tr>
-      <tr><td><strong>1%</strong></td><td>G = W × 100</td><td>3 это 1% → G = <strong>300</strong></td></tr>
+      <tr><td><strong>50%</strong></td><td>G = W × 2</td><td>30 — это 50% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>25%</strong></td><td>G = W × 4</td><td>15 — это 25% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>20%</strong></td><td>G = W × 5</td><td>12 — это 20% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>10%</strong></td><td>G = W × 10</td><td>6 — это 10% → G = <strong>60</strong></td></tr>
+      <tr><td><strong>1%</strong></td><td>G = W × 100</td><td>3 — это 1% → G = <strong>300</strong></td></tr>
     </table>
     <div class="dialog">
       <div class="avatar tim">Т</div>
@@ -356,23 +356,14 @@ G = 300</div>
   <div class="card">
     <div class="task-num">★ Задание 1.1</div>
     <div class="task-title">Распознай, что ищется</div>
-    <p style="font-size:14px;margin-bottom:12px;">Прочитай задачу. Определи G, W и p%. Где неизвестное — поставь «?».</p>
-    <table class="data-table blue">
-      <tr><th>Задача</th><th>🔵 G</th><th>🟡 W</th><th>🔴 p%</th></tr>
-      <tr>
-        <td>а) 30 детей пришли на праздник — это 50% класса. Сколько всего в классе?</td>
-        <td><strong>?</strong></td><td>30</td><td>50%</td>
-      </tr>
-      <tr>
-        <td>б) В кружке 12 учеников — это 10% школы. Сколько учеников в школе?</td>
-        <td><strong>?</strong></td><td>12</td><td>10%</td>
-      </tr>
-      <tr>
-        <td>в) Петя сэкономил 40€ — это 20% зарплаты. Какая зарплата?</td>
-        <td><strong>?</strong></td><td>40€</td><td>20%</td>
-      </tr>
-    </table>
-    <div class="warn-box">💡 Спрашивай себя: <em>«Сколько всего?»</em> — это и есть G.</div>
+    <p style="font-size:14px;margin-bottom:12px;">Прочитай задачу. Впиши известные числа в W и p%. В G напиши «?».</p>
+    <div id="t11_wrap"></div>
+    <div class="btn-row">
+      <button class="btn-check" onclick="check11()">Проверить ✓</button>
+      <button class="btn-clear" onclick="reset11()">Сбросить</button>
+    </div>
+    <div class="answer-box" id="ans11"></div>
+    <div class="warn-box" style="margin-top:12px;">💡 Спрашивай себя: <em>«Сколько всего?»</em> — это и есть G.</div>
   </div>
 
   <!-- Задание 1.2 -->
@@ -471,14 +462,14 @@ G = 300</div>
     <div class="task-title">📌 Способ 2 — Бабочка 🦋</div>
     <p style="font-size:14px;margin-bottom:12px;">Перекрёстное умножение — и получается бабочка:</p>
 
-    <!-- SVG метелика -->
+    <!-- SVG бабочки -->
     <div class="butterfly">
       <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
         <!-- Рамки дробей -->
         <rect x="20" y="30" width="100" height="100" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
         <rect x="200" y="30" width="100" height="100" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
 
-        <!-- Линия дробу -->
+        <!-- Линия дроби -->
         <line x1="35" y1="80" x2="105" y2="80" stroke="#1E40AF" stroke-width="2.5"/>
         <line x1="215" y1="80" x2="305" y2="80" stroke="#92400E" stroke-width="2.5"/>
 
@@ -491,7 +482,7 @@ G = 300</div>
         <text x="250" y="65" text-anchor="middle" font-size="20" font-weight="800" fill="#92400E">W</text>
         <text x="250" y="110" text-anchor="middle" font-size="20" font-weight="800" fill="#92400E">p</text>
 
-        <!-- Стрелки перехресного множення -->
+        <!-- Стрелки перекрёстного умножения -->
         <path d="M 105 110 Q 155 140 200 65" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arr1)"/>
         <path d="M 105 65 Q 155 20 200 110" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#arr2)"/>
 
@@ -514,13 +505,13 @@ G = 300</div>
       <strong style="font-size:18px;color:var(--dark);">G × p = W × 100</strong>
     </div>
     <div class="card-info teal" style="margin-top:8px;">
-      <div class="info-body">Отсюда: <strong>G = W × 100 ÷ p</strong> — та же формула, что и в День 1!</div>
+      <div class="info-body">Отсюда: <strong>G = W × 100 ÷ p</strong> — та же самая формула, что и в День 1!</div>
     </div>
   </div>
 
   <!-- Пример -->
   <div class="card">
-    <div class="task-title">📌 Пример — бабочкой</div>
+    <div class="task-title">📌 Пример — методом бабочки</div>
     <div class="card-info blue">
       <div class="info-body"><strong>Задача:</strong> 15 — это 25% от G. Найди G.</div>
     </div>
@@ -552,17 +543,16 @@ G = 60</div>
     </div>
   </div>
 
-  <!-- Задание 2.1 -->
+  <!-- Пояснение: как записати пропорцию -->
   <div class="card">
-    <div class="task-num">★ Задание 2.1</div>
-    <div class="task-title">Запиши пропорцию — без вычислений</div>
+    <div class="task-title">📌 Как записать пропорцию — примеры</div>
     <div id="t21_wrap"></div>
     <div class="warn-box">💡 Сначала всегда пишем G и 100% — потом то, что знаем.</div>
   </div>
 
-  <!-- Задание 2.2 -->
+  <!-- Задание 2.1 -->
   <div class="card">
-    <div class="task-num">★ Задание 2.2</div>
+    <div class="task-num">★ Задание 2.1</div>
     <div class="task-title">Бабочка: заполни пропуски</div>
     <div id="t22_wrap"></div>
     <div class="btn-row">
@@ -572,10 +562,10 @@ G = 60</div>
     <div class="answer-box" id="ans22"></div>
   </div>
 
-  <!-- Задание 2.3 -->
+  <!-- Задание 2.2 -->
   <div class="card">
-    <div class="task-num">★★ Задание 2.3</div>
-    <div class="task-title">Реши бабочкой</div>
+    <div class="task-num">★★ Задание 2.2</div>
+    <div class="task-title">Реши методом бабочки</div>
     <div id="t23_wrap"></div>
     <div class="btn-row">
       <button class="btn-check blue" onclick="check23()">Проверить ✓</button>
@@ -584,10 +574,10 @@ G = 60</div>
     <div class="answer-box" id="ans23"></div>
   </div>
 
-  <!-- Задание 2.4 -->
+  <!-- Задание 2.3 -->
   <div class="card">
-    <div class="task-num">★★★ Задание 2.4</div>
-    <div class="task-title">Реальные задачи — бабочкой</div>
+    <div class="task-num">★★★ Задание 2.3</div>
+    <div class="task-title">Реальные задачи — методом бабочки</div>
     <div id="t24_wrap"></div>
     <div class="btn-row">
       <button class="btn-check blue" onclick="check24()">Проверить ✓</button>
@@ -614,11 +604,11 @@ G = 60</div>
     </div>
     <div class="dialog">
       <div class="avatar sofia">С</div>
-      <div class="bubble sofia">Больше 100% или меньше 1% — главное не испугаться! И перед счётом подумай: G больше или меньше W?</div>
+      <div class="bubble sofia">Больше 100% или меньше 1% — главное не испугаться! И перед расчётом подумай: G больше или меньше W?</div>
     </div>
   </div>
 
-  <!-- Таблиця подсказка -->
+  <!-- Таблица подсказка -->
   <div class="card">
     <div class="task-title">📌 Чего ожидать от ответа</div>
     <table class="quick-table">
@@ -630,7 +620,7 @@ G = 60</div>
     </table>
   </div>
 
-  <!-- Випадок 1 -->
+  <!-- Случай 1 -->
   <div class="card">
     <div class="task-title">📌 Случай 1 — p% &gt; 100%: часть больше целого</div>
     <div class="card-info purple">
@@ -641,7 +631,7 @@ G = 60</div>
       </div>
     </div>
     <div class="card-info blue">
-      <div class="info-body"><strong>Задача:</strong> Новая зарплата Петра 2400€ — это 120% от старой. Какая была старая зарплата?</div>
+      <div class="info-body"><strong>Задача:</strong> Новая зарплата Петра 2400€ — это 120% от старой. Какой была старая зарплата?</div>
     </div>
     <div class="step-box">
       <div class="step-num">1</div>
@@ -661,7 +651,7 @@ G = 2000€</div>
     </div>
   </div>
 
-  <!-- Випадок 2 -->
+  <!-- Случай 2 -->
   <div class="card">
     <div class="task-title">📌 Случай 2 — p% &lt; 1%: целое очень большое</div>
     <div class="card-info purple">
@@ -677,7 +667,7 @@ G = 2000€</div>
     </div>
     <div class="step-box">
       <div class="step-num">1</div>
-      <div><strong>Ожидаем:</strong> p% = 0,5% &lt; 1% → G намного больше W → G &gt;&gt; 6г ✓</div>
+      <div><strong>Ожидаем:</strong> p% = 0,5% &lt; 1% → G намного больше W → G &gt;&gt; 6 г ✓</div>
     </div>
     <div class="step-box">
       <div class="step-num">2</div>
@@ -685,7 +675,7 @@ G = 2000€</div>
         <strong>Считаем по формуле</strong>
         <div class="code-block">G = 6 × 100 ÷ 0,5
 G = 600 ÷ 0,5
-G = 1200г</div>
+G = 1200 г</div>
       </div>
     </div>
     <div class="card-info green">
@@ -763,7 +753,7 @@ G = 1200г</div>
     <div class="day-sub">Тысячная часть + все типы задач</div>
   </div>
 
-  <!-- Что такое промилле -->
+  <!-- Что таке промилле -->
   <div class="card">
     <div class="task-title">📌 Что такое промилле?</div>
     <div class="permille-card">
@@ -779,7 +769,7 @@ G = 1200г</div>
     </table>
     <div class="dialog">
       <div class="avatar tim">Т</div>
-      <div class="bubble tim">То есть промилле — это как процент, но делим на 1000 вместо 100?</div>
+      <div class="bubble tim">То есть промилле — это как процент, только делим на 1000 вместо 100?</div>
     </div>
     <div class="dialog">
       <div class="avatar sofia">С</div>
@@ -828,11 +818,11 @@ G = 1200г</div>
         <strong>Подставляем</strong>
         <div class="code-block">G = 1,5 × 1000 ÷ 3
 G = 1500 ÷ 3
-G = 500г</div>
+G = 500 г</div>
       </div>
     </div>
     <div class="card-info green">
-      <div class="info-body">✅ Проверка: 3‰ от 500г = 500 × 3 ÷ 1000 = 1,5г ✓</div>
+      <div class="info-body">✅ Проверка: 3‰ от 500 г = 500 × 3 ÷ 1000 = 1,5 г ✓</div>
     </div>
   </div>
 
@@ -896,7 +886,7 @@ function updateProgress(){
 }
 function checkDayComplete(day){
   const req={
-    0:['t12','t13','t14','t15'],
+    0:['t11','t12','t13','t14','t15'],
     1:['t22','t23','t24'],
     2:['t31','t32','t33','t34','t35'],
     3:['t41','t42','t43']
@@ -911,7 +901,7 @@ function switchDay(n){
   document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('day'+n).classList.add('active');
   document.getElementById('tab'+n).classList.add('active');
-  document.getElementById('progressText').textContent='День '+n+' з 4';
+  document.getElementById('progressText').textContent='День '+n+' из 4';
 }
 function inp(id,w,ph,cls){
   return `<input type="number" id="${id}" class="fill-input${cls?' '+cls:''}" style="width:${w||64}px;" placeholder="${ph||'?'}">`;
@@ -937,6 +927,33 @@ function resetInputs(ids,ansId){
 }
 
 // ── ДЕНЬ 1 ──
+
+// Task 1.1 — распознай что ищется
+(function(){
+  const items=[
+    {label:'а) 30 детей пришли на праздник — это 50% класса. Сколько детей в классе?',w:30,p:50},
+    {label:'б) В кружке 12 учеников — это 10% учеников школы. Сколько учеников в школе?',w:12,p:10},
+    {label:'в) Пётр сэкономил 40€ — это 20% зарплаты. Какая зарплата?',w:40,p:20},
+  ];
+  const wrap=document.getElementById('t11_wrap');
+  let html='<table class="data-table blue"><tr><th>Задача</th><th>🔵 G</th><th>🟡 W</th><th>🔴 p%</th></tr>';
+  items.forEach((it,i)=>{
+    html+=`<tr>
+      <td>${it.label}</td>
+      <td><strong style="color:var(--blue);font-size:16px;">?</strong></td>
+      <td>${inp('t11w'+i,56,'?')}</td>
+      <td>${inp('t11p'+i,56,'?')}%</td>
+    </tr>`;
+  });
+  html+='</table>';
+  wrap.innerHTML=html;
+  window.check11=()=>{
+    const ids=[],ans=[];
+    items.forEach((it,i)=>{ids.push('t11w'+i,'t11p'+i);ans.push(it.w,it.p);});
+    checkInputs(ids,ans,'ans11','t11',0);
+  };
+  window.reset11=()=>resetInputs(items.flatMap((_,i)=>['t11w'+i,'t11p'+i]),'ans11');
+})();
 
 // Task 1.2 — через 1%
 (function(){
@@ -995,8 +1012,8 @@ function resetInputs(ids,ansId){
     {label:'г) 12 — это 20% от G',hint:'× 5',ans:60},
     {label:'д) 7 — это 10% от G',hint:'× 10',ans:70},
     {label:'е) 25 — это 50% от G',hint:'× 2',ans:50},
-    {label:'ж) 3 — это 1% от G',hint:'× 100',ans:300},
-    {label:'з) 18 — это 25% от G',hint:'× 4',ans:72},
+    {label:'ё) 3 — это 1% от G',hint:'× 100',ans:300},
+    {label:'ж) 18 — это 25% от G',hint:'× 4',ans:72},
   ];
   const wrap=document.getElementById('t14_wrap');
   let html='<table class="data-table blue"><tr><th>Пример</th><th>Подсказка</th><th>G =</th></tr>';
@@ -1012,10 +1029,10 @@ function resetInputs(ids,ansId){
 // Task 1.5 — реальные задачи
 (function(){
   const items=[
-    {q:'а) На Zoom пришло 6 учеников — это 25% группы. Сколько учеников в группе?',ans:24,unit:'ученики'},
-    {q:'б) Тим сделал 20 заданий — это 10% всех. Сколько заданий всего?',ans:200,unit:'заданий'},
+    {q:'а) В Zoom пришло 6 учеников — это 25% группы. Сколько учеников в группе?',ans:24,unit:'ученики'},
+    {q:'б) Тим сделал 20 заданий — это 10% всех заданий. Сколько заданий всего?',ans:200,unit:'заданий'},
     {q:'в) Мама потратила 40€ на овощи — это 20% недельного бюджета. Какой бюджет?',ans:200,unit:'€'},
-    {q:'г) Петя пробежал 6 км — это 25% маршрута. Какой маршрут?',ans:24,unit:'км'},
+    {q:'г) Пётр пробежал 6 км — это 25% маршрута. Какой маршрут?',ans:24,unit:'км'},
     {q:'д) София сэкономила 15€ — это 50% карманных денег за месяц. Сколько в месяц?',ans:30,unit:'€'},
   ];
   const wrap=document.getElementById('t15_wrap');
@@ -1033,7 +1050,7 @@ function resetInputs(ids,ansId){
 
 // ── ДЕНЬ 2 ──
 
-// Task 2.1 — запись пропорции (информационно)
+// Task 2.1 — запис пропорции (информационный блок)
 (function(){
   const items=[
     {label:'а) 10 — это 50% от G',prop:'G → 100% / 10 → 50%'},
@@ -1050,7 +1067,7 @@ function resetInputs(ids,ansId){
   wrap.innerHTML=html;
 })();
 
-// Task 2.2 — метелик: заповни пропуски
+// Task 2.2 — бабочка: заполни пропуски
 (function(){
   const items=[
     {prop:'G/100 = 10/50',p:50,w:10,ans:20},
@@ -1079,7 +1096,7 @@ function resetInputs(ids,ansId){
   window.reset22=()=>resetInputs(items.flatMap((_,i)=>['t22a'+i,'t22b'+i,'t22c'+i]),'ans22');
 })();
 
-// Task 2.3 — розв'яжи метеликом
+// Task 2.3 — реши методом бабочки
 (function(){
   const items=[
     {label:'а) 20 — это 50% от G',ans:40},
@@ -1100,7 +1117,7 @@ function resetInputs(ids,ansId){
   window.reset23=()=>resetInputs(items.map((_,i)=>'t23_'+i),'ans23');
 })();
 
-// Task 2.4 — реальные задачи метеликом
+// Task 2.4 — реальные задачи методом бабочки
 (function(){
   const items=[
     {q:'а) София прочитала 20 страниц — это 25% книги. Сколько страниц в книге?',ans:80,unit:'страниц'},
@@ -1128,7 +1145,7 @@ function resetInputs(ids,ansId){
 (function(){
   const items=[
     {label:'а) Новая цена куртки 120€ — это 120% от старой',correct:'меньше'},
-    {label:'б) Петя собрал 30 грибов — это 50% от прошлогоднего количества',correct:'больше'},
+    {label:'б) Пётр собрал 30 грибов — это 50% от прошлогоднего',correct:'больше'},
     {label:'в) В растворе 2 г соли — это 0,5% от объёма',correct:'намного больше'},
     {label:'г) Новая зарплата 2600€ — это 130% от старой',correct:'меньше'},
     {label:'д) Тим прочитал 40 страниц — это 25% книги',correct:'больше'},
@@ -1173,7 +1190,7 @@ function resetInputs(ids,ansId){
   };
 })();
 
-// Task 3.2 — стара зарплата
+// Task 3.2 — старая зарплата
 (function(){
   const items=[
     {label:'а) Новая зарплата 2200€ — это 110% от старой',ans:2000,unit:'€'},
@@ -1194,11 +1211,11 @@ function resetInputs(ids,ansId){
   window.reset32=()=>resetInputs(items.map((_,i)=>'t32_'+i),'ans32');
 })();
 
-// Task 3.3 — стара цена
+// Task 3.3 — старая цена
 (function(){
   const items=[
     {label:'а) Куртка стоит 120€ — это 150% от цены прошлого года',ans:80,unit:'€'},
-    {label:'б) Кофе 5€ — это 125% от цены год назад',ans:4,unit:'€'},
+    {label:'б) Кофе стоит 5€ — это 125% от цены год назад',ans:4,unit:'€'},
     {label:'в) Квартира 800€ — это 160% от цены 5 лет назад',ans:500,unit:'€'},
     {label:'г) Проезд 3,30€ — это 110% от старой цены',ans:3,unit:'€'},
   ];
@@ -1221,7 +1238,7 @@ function resetInputs(ids,ansId){
     {label:'а) Лекарство: 4 мг активного вещества — это 0,5% таблетки. Сколько весит таблетка?',ans:800,unit:'мг'},
     {label:'б) В воде 3 г примесей — это 0,1% от объёма. Сколько всего воды?',ans:3000,unit:'г'},
     {label:'в) Банк начислил 2€ процентов — это 0,4% от суммы на счёте. Какая сумма?',ans:500,unit:'€'},
-    {label:'г) В сплаве 5 г золота — это 0,25% от массы. Какова масса сплава?',ans:2000,unit:'г'},
+    {label:'г) В сплаве 5 г золота — это 0,25% от массы. Какая масса сплава?',ans:2000,unit:'г'},
   ];
   const wrap=document.getElementById('t34_wrap');
   let html='';
@@ -1240,9 +1257,9 @@ function resetInputs(ids,ansId){
 (function(){
   const items=[
     {label:'а) Новая цена чая 6€ — это 150% от старой',type:'p% > 100%',ans:4,unit:'€'},
-    {label:'б) Петя сэкономил 40€ — это 20% зарплаты',type:'базовый',ans:200,unit:'€'},
+    {label:'б) Пётр сэкономил 40€ — это 20% зарплаты',type:'базовый',ans:200,unit:'€'},
     {label:'в) В растворе 1 г вещества — это 0,5%',type:'p% < 1%',ans:200,unit:'г'},
-    {label:'г) На Zoom пришло 15 учеников — это 25% группы',type:'базовый',ans:60,unit:'учеников'},
+    {label:'г) В Zoom пришло 15 учеников — это 25% группы',type:'базовый',ans:60,unit:'учеников'},
     {label:'д) Новая зарплата 2750€ — это 110% от старой',type:'p% > 100%',ans:2500,unit:'€'},
   ];
   const wrap=document.getElementById('t35_wrap');
